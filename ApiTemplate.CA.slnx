@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ApiTemplate.CA.Application/ApiTemplate.CA.Application.csproj" />
+    <Project Path="src/ApiTemplate.CA.Domain/ApiTemplate.CA.Domain.csproj" />
+    <Project Path="src/ApiTemplate.CA.Infrastructure/ApiTemplate.CA.Infrastructure.csproj" />
+    <Project Path="src/ApiTemplate.CA.WebApi/ApiTemplate.CA.WebApi.csproj" />
+  </Folder>
+</Solution>
