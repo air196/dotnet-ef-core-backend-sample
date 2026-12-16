@@ -4,26 +4,26 @@ using ApiTemplate.CA.Application.Dto.Common;
 namespace ApiTemplate.CA.Application.Dto;
 
 public record DepartmentDto(
-    int Id,
-    string Name,
-    ICollection<EmployeeDto>? Employees
+    int id,
+    string name,
+    ICollection<EmployeeDto>? employees
 );
 
 public record DepartmentsFilterRequest(
-    string? Name = null,
-    PaginationParams? Pagination = null
+    string? name = null,
+    PaginationParams? pagination = null
 );
 
 public record DepartmentToCreateRequest(
-    string Name
+    string name
 ) : IValidatableObject
 {
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
-        if (string.IsNullOrWhiteSpace(Name) || Name.Length > 200)
+        if (string.IsNullOrWhiteSpace(name) || name.Length > 200)
             yield return new ValidationResult(
                 "Длина наименования отдела должна быть от 1 до 200 символов",
-                [nameof(Name)]
+                [nameof(name)]
             );
     }
 }

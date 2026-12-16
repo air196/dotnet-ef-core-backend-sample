@@ -4,54 +4,54 @@ using ApiTemplate.CA.Application.Dto.Common;
 namespace ApiTemplate.CA.Application.Dto;
 
 public record EmployeeDto(
-    int Id,
-    string Fio,
-    DateOnly BirthDate,
-    DateOnly HireDate,
-    int Salary,
-    int DepartmentId,
-    DepartmentDto? Department
+    int id,
+    string fio,
+    DateOnly birthDate,
+    DateOnly hireDate,
+    int salary,
+    int departmentId,
+    DepartmentDto? department
 );
 
 public record EmployeesFilterRequest(
-    PaginationParams Pagination,
-    string? Fio = null
+    PaginationParams pagination,
+    string? searchByFio = null
 );
 
 public record EmployeeToCreateRequest(
-    string Fio,
-    DateOnly BirthDate,
-    int Salary,
-    int DepartmentId
+    string fio,
+    DateOnly birthDate,
+    int salary,
+    int departmentId
 ) : IValidatableObject
 {
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         const int MaxFioLength = 500;
-        if (string.IsNullOrWhiteSpace(Fio) || Fio.Length > MaxFioLength)
+        if (string.IsNullOrWhiteSpace(fio) || fio.Length > MaxFioLength)
             yield return new ValidationResult(
                 $"Длина ФИО должна быть от 1 до {MaxFioLength} символов",
-                [nameof(Fio)]
+                [nameof(fio)]
             );
 
-        if (BirthDate > DateOnly.FromDateTime(DateTime.Now))
+        if (birthDate > DateOnly.FromDateTime(DateTime.Now))
             yield return new ValidationResult(
                 "Дата рождения не может превышать текущую дату",
-                [nameof(BirthDate)]
+                [nameof(birthDate)]
             );
 
         const int MinSalary = 1, MaxSalary = 10_000_000;
-        if (Salary < MinSalary || Salary > MaxSalary)
+        if (salary < MinSalary || salary > MaxSalary)
             yield return new ValidationResult(
                 $"Зарплата должна быть от {MinSalary} до {MaxSalary}",
-                [nameof(Salary)]
+                [nameof(salary)]
             );
 
         const int MinDepartmentId = 0, MaxDepartmentId = int.MaxValue;
-        if (DepartmentId < MinDepartmentId || DepartmentId > MaxDepartmentId)
+        if (departmentId < MinDepartmentId || departmentId > MaxDepartmentId)
             yield return new ValidationResult(
                 $"Идентификатор отдела должен быть от {MinDepartmentId} до {MaxDepartmentId}",
-                [nameof(DepartmentId)]
+                [nameof(departmentId)]
             );
     }
 }

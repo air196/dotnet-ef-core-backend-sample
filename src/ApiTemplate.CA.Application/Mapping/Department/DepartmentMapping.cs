@@ -1,34 +1,34 @@
 using ApiTemplate.CA.Application.Dto;
 using ApiTemplate.CA.Application.Mapping.Interfaces;
-using Dep = ApiTemplate.CA.Domain.Entities.Department;
+using DepartmentEntity = ApiTemplate.CA.Domain.Entities.Department;
 
 namespace ApiTemplate.CA.Application.Mapping.Department;
 
-public class DepartmentMapping : IEntityToDtoMapper<Dep, DepartmentDto>, IRequestToEntityMapper<DepartmentToCreateRequest, Dep>
+public class DepartmentMapping : IEntityToDtoMapper<DepartmentEntity, DepartmentDto>, IRequestToEntityMapper<DepartmentToCreateRequest, DepartmentEntity>
 {
-    DepartmentDto? IEntityToDtoMapper<Dep, DepartmentDto>.ToDto(Dep? entity)
+    DepartmentDto? IEntityToDtoMapper<DepartmentEntity, DepartmentDto>.ToDto(DepartmentEntity? entity)
     {
         return entity is null ? null : new DepartmentDto(
-            Id: entity.Id,
-            Name: entity.Name,
-            Employees: entity.Employees?.Select(e => new EmployeeDto(
-                Id: e.Id,
-                Fio: e.Fio,
-                BirthDate: e.BirthDate,
-                HireDate: e.HireDate,
-                Salary: e.Salary,
-                DepartmentId: e.DepartmentId,
-                Department: e.Department is null ? null : new DepartmentDto(
-                    Id: e.Department.Id,
-                    Name: e.Department.Name,
-                    Employees: null
+            id: entity.Id,
+            name: entity.Name,
+            employees: entity.Employees?.Select(e => new EmployeeDto(
+                id: e.Id,
+                fio: e.Fio,
+                birthDate: e.BirthDate,
+                hireDate: e.HireDate,
+                salary: e.Salary,
+                departmentId: e.DepartmentId,
+                department: e.Department is null ? null : new DepartmentDto(
+                    id: e.Department.Id,
+                    name: e.Department.Name,
+                    employees: null
                 )
             )).ToList()
         );
     }
 
-    public Dep? ToEntity(DepartmentToCreateRequest? request)
+    public DepartmentEntity? ToEntity(DepartmentToCreateRequest? request)
     {
-        return request is null ? null : new Dep { Name = request.Name };
+        return request is null ? null : new DepartmentEntity { Name = request.name };
     }
 }

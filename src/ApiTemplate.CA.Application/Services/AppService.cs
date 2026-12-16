@@ -19,22 +19,22 @@ public class AppService(IAppDbContext dbContext,
     {
         var query = dbContext.Departments
             .Include(d => d.Employees)
-            .Where(d => string.IsNullOrEmpty(filter.Name) || d.Name.ToLower().Trim().Contains(filter.Name.ToLower().Trim()))
+            .Where(d => string.IsNullOrEmpty(filter.name) || d.Name.ToLower().Trim().Contains(filter.name.ToLower().Trim()))
             .OrderBy(d => d.Name)
             .AsNoTracking();
         var totalCount = await query.CountAsync(cancellationToken);
-        if (filter.Pagination is not null)
-            query = query.Skip(filter.Pagination.PageSize * (filter.Pagination.PageNumber - 1)).Take(filter.Pagination.PageSize);
+        if (filter.pagination is not null)
+            query = query.Skip(filter.pagination.pageSize * (filter.pagination.pageNumber - 1)).Take(filter.pagination.pageSize);
         var departments = await query.ToListAsync(cancellationToken);
         return new PaginatedResult<DepartmentDto>(
-            Data: departments.Select(d => depToDtoMapper.ToDto(d)!).ToList(),
-            TotalCount: totalCount
+            data: departments.Select(d => depToDtoMapper.ToDto(d)!).ToList(),
+            totalCount: totalCount
         );
     }
 
     public async Task<DepartmentDto> CreateDepartment(DepartmentToCreateRequest department, CancellationToken cancellationToken = default)
     {
-        var exists = await dbContext.Departments.AsNoTracking().AnyAsync(d => d.Name.ToLower().Trim() == department.Name.ToLower().Trim());
+        var exists = await dbContext.Departments.AsNoTracking().AnyAsync(d => d.Name.ToLower().Trim() == department.name.ToLower().Trim());
         if (exists)
             throw new BadRequestException("Отдел с таким именем уже существует");
         var addedDepartment = (await dbContext.Departments.AddAsync(depRequestToEntityMapper.ToEntity(department)!, cancellationToken)).Entity;
@@ -57,22 +57,22 @@ public class AppService(IAppDbContext dbContext,
     {
         var query = dbContext.Employees
             .Include(e => e.Department)
-            .Where(e => string.IsNullOrEmpty(filter.Fio) || e.Fio.ToLower().Trim().Contains(filter.Fio.ToLower().Trim()))
+            .Where(e => string.IsNullOrEmpty(filter.searchByFio) || e.Fio.ToLower().Trim().Contains(filter.searchByFio.ToLower().Trim()))
             .OrderBy(e => e.Fio).ThenBy(e => e.HireDate).ThenBy(e => e.BirthDate).ThenBy(e => e.Salary)
             .AsNoTracking();
         var totalCount = await query.CountAsync(cancellationToken);
-        if (filter.Pagination is not null)
-            query = query.Skip(filter.Pagination.PageSize * (filter.Pagination.PageNumber - 1)).Take(filter.Pagination.PageSize);
+        if (filter.pagination is not null)
+            query = query.Skip(filter.pagination.pageSize * (filter.pagination.pageNumber - 1)).Take(filter.pagination.pageSize);
         var employees = await query.ToListAsync(cancellationToken);
         return new PaginatedResult<EmployeeDto>(
-            Data: employees.Select(e => empToDtoMapper.ToDto(e)!).ToList(),
-            TotalCount: totalCount
+            data: employees.Select(e => empToDtoMapper.ToDto(e)!).ToList(),
+            totalCount: totalCount
         );
     }
 
     public async Task<EmployeeDto> CreateEmployee(EmployeeToCreateRequest employee, CancellationToken cancellationToken = default)
     {
-        var department = await dbContext.Departments.Include(d => d.Employees).SingleOrDefaultAsync(d => d.Id == employee.DepartmentId, cancellationToken);
+        var department = await dbContext.Departments.Include(d => d.Employees).SingleOrDefaultAsync(d => d.Id == employee.departmentId, cancellationToken);
         if (department is null)
             throw new NotFoundException("Отдел не найден");
         var emp = empRequestToEntityMapper.ToEntity(employee)!;

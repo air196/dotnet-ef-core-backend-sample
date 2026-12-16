@@ -1,37 +1,37 @@
 using ApiTemplate.CA.Application.Dto;
 using ApiTemplate.CA.Application.Mapping.Interfaces;
-using Emp = ApiTemplate.CA.Domain.Entities.Employee;
+using EmployeeEntity = ApiTemplate.CA.Domain.Entities.Employee;
 
 namespace ApiTemplate.CA.Application.Mapping.Employee;
 
-public class EmployeeMapping : IEntityToDtoMapper<Emp, EmployeeDto>, IRequestToEntityMapper<EmployeeToCreateRequest, Emp>
+public class EmployeeMapping : IEntityToDtoMapper<EmployeeEntity, EmployeeDto>, IRequestToEntityMapper<EmployeeToCreateRequest, EmployeeEntity>
 {
-    EmployeeDto? IEntityToDtoMapper<Emp, EmployeeDto>.ToDto(Emp? entity)
+    EmployeeDto? IEntityToDtoMapper<EmployeeEntity, EmployeeDto>.ToDto(EmployeeEntity? entity)
     {
         return entity is null ? null : new EmployeeDto(
-            Id: entity.Id,
-            Fio: entity.Fio,
-            BirthDate: entity.BirthDate,
-            HireDate: entity.HireDate,
-            Salary: entity.Salary,
-            DepartmentId: entity.DepartmentId,
-            Department: entity.Department is null ? null : new DepartmentDto(
-                Id: entity.Department.Id,
-                Name: entity.Department.Name,
-                Employees: null
+            id: entity.Id,
+            fio: entity.Fio,
+            birthDate: entity.BirthDate,
+            hireDate: entity.HireDate,
+            salary: entity.Salary,
+            departmentId: entity.DepartmentId,
+            department: entity.Department is null ? null : new DepartmentDto(
+                id: entity.Department.Id,
+                name: entity.Department.Name,
+                employees: null
             )
         );
     }
     
-    public Emp? ToEntity(EmployeeToCreateRequest? request)
+    public EmployeeEntity? ToEntity(EmployeeToCreateRequest? request)
     {
-        return request is null ? null : new Emp
+        return request is null ? null : new EmployeeEntity
         {
-            Fio = request.Fio,
-            BirthDate = request.BirthDate,
+            Fio = request.fio,
+            BirthDate = request.birthDate,
             HireDate = DateOnly.FromDateTime(DateTime.Now),
-            Salary = request.Salary,
-            DepartmentId = request.DepartmentId
+            Salary = request.salary,
+            DepartmentId = request.departmentId
         };
     }
 }
