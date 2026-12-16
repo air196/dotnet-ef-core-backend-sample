@@ -57,7 +57,17 @@ public class AppService(IAppDbContext dbContext,
     {
         var query = dbContext.Employees
             .Include(e => e.Department)
-            .Where(e => string.IsNullOrEmpty(filter.searchByFio) || e.Fio.ToLower().Trim().Contains(filter.searchByFio.ToLower().Trim()))
+            .Where(e => 
+                (string.IsNullOrEmpty(filter.searchByFio) || e.Fio.ToLower().Trim().Contains(filter.searchByFio.ToLower().Trim()))
+                && (filter.birthDate == null || (
+                    (!filter.birthDate.start.HasValue || filter.birthDate.start <= e.BirthDate)
+                    && (!filter.birthDate.end.HasValue || filter.birthDate.end >= e.BirthDate)
+                ))
+                && (filter.hireDate == null || (
+                    (!filter.hireDate.start.HasValue || filter.hireDate.start <= e.BirthDate)
+                    && (!filter.hireDate.end.HasValue || filter.hireDate.end >= e.BirthDate)
+                ))
+            )
             .OrderBy(e => e.Fio).ThenBy(e => e.HireDate).ThenBy(e => e.BirthDate).ThenBy(e => e.Salary)
             .AsNoTracking();
         var totalCount = await query.CountAsync(cancellationToken);

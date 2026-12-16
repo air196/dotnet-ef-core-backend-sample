@@ -15,7 +15,9 @@ public record EmployeeDto(
 
 public record EmployeesFilterRequest(
     PaginationParams pagination,
-    string? searchByFio = null
+    string? searchByFio = null,
+    OptionalDatesRangeRequest? birthDate = null,
+    OptionalDatesRangeRequest? hireDate = null
 );
 
 public record EmployeeToCreateRequest(
