@@ -11,6 +11,7 @@ public class DepartmentMapping : IEntityToDtoMapper<DepartmentEntity, Department
         return entity is null ? null : new DepartmentDto(
             id: entity.Id,
             name: entity.Name,
+            averageSalary: entity.Employees is null ? null : entity.Employees.Any() ? entity.Employees.Sum(e => e.Salary) / entity.Employees.Count : 0,
             employees: entity.Employees?.Select(e => new EmployeeDto(
                 id: e.Id,
                 fio: e.Fio,
@@ -18,11 +19,7 @@ public class DepartmentMapping : IEntityToDtoMapper<DepartmentEntity, Department
                 hireDate: e.HireDate,
                 salary: e.Salary,
                 departmentId: e.DepartmentId,
-                department: e.Department is null ? null : new DepartmentDto(
-                    id: e.Department.Id,
-                    name: e.Department.Name,
-                    employees: null
-                )
+                department: null
             )).ToList()
         );
     }

@@ -18,6 +18,7 @@ public class EmployeeMapping : IEntityToDtoMapper<EmployeeEntity, EmployeeDto>, 
             department: entity.Department is null ? null : new DepartmentDto(
                 id: entity.Department.Id,
                 name: entity.Department.Name,
+                averageSalary: null,
                 employees: null
             )
         );

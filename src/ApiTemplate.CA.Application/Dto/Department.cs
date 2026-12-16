@@ -6,7 +6,8 @@ namespace ApiTemplate.CA.Application.Dto;
 public record DepartmentDto(
     int id,
     string name,
-    ICollection<EmployeeDto>? employees
+    ICollection<EmployeeDto>? employees,
+    int? averageSalary
 );
 
 public record DepartmentsFilterRequest(
