@@ -64,8 +64,8 @@ public class AppService(IAppDbContext dbContext,
                     && (!filter.birthDate.end.HasValue || filter.birthDate.end >= e.BirthDate)
                 ))
                 && (filter.hireDate == null || (
-                    (!filter.hireDate.start.HasValue || filter.hireDate.start <= e.BirthDate)
-                    && (!filter.hireDate.end.HasValue || filter.hireDate.end >= e.BirthDate)
+                    (!filter.hireDate.start.HasValue || filter.hireDate.start <= e.HireDate)
+                    && (!filter.hireDate.end.HasValue || filter.hireDate.end >= e.HireDate)
                 ))
             )
             .OrderBy(e => e.Fio).ThenBy(e => e.HireDate).ThenBy(e => e.BirthDate).ThenBy(e => e.Salary)
