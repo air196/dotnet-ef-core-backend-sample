@@ -32,7 +32,7 @@ public class AppService(IAppDbContext dbContext,
         );
     }
 
-    public async Task<DepartmentDto> CreateDepartment(DepartmentToCreateRequest department, CancellationToken cancellationToken = default)
+    public async Task<DepartmentDto> AddDepartment(DepartmentToCreateRequest department, CancellationToken cancellationToken = default)
     {
         var exists = await dbContext.Departments.AsNoTracking().AnyAsync(d => d.Name.ToLower().Trim() == department.name.ToLower().Trim());
         if (exists)
@@ -42,15 +42,15 @@ public class AppService(IAppDbContext dbContext,
         return depToDtoMapper.ToDto(addedDepartment)!;
     }
 
-    public async Task DeleteDepartment(int id, CancellationToken cancellationToken = default)
+    public async Task RemoveDepartments(EntitiesToRemoveRequest departmentsToRemove, CancellationToken cancellationToken = default)
     {
-        var department = await dbContext.Departments.Include(d => d.Employees).AsNoTracking().SingleOrDefaultAsync(d => d.Id == id, cancellationToken);
-        if (department is null)
-            throw new NotFoundException("Отдел не найден");
-        if (department.Employees.Any())
-            throw new BadRequestException("В указанном отделе есть сотрудники");
-        await dbContext.Departments.Where(d => d.Id == id).ExecuteDeleteAsync(cancellationToken);
-        // ExecuteDeleteAsync выполняет удаление без необходимости сохранять изменения
+        var departments = await dbContext.Departments.Include(d => d.Employees).Where(d => departmentsToRemove.ids.Contains(d.Id)).AsNoTracking().ToListAsync(cancellationToken);
+        if (departments.Count != departmentsToRemove.ids.Distinct().Count())
+            throw new NotFoundException("Некоторые отделы не найдены");
+        if (departments.Any(d => d.Employees.Any()))
+            throw new BadRequestException("В некоторых отделах есть сотрудники");
+        dbContext.Departments.RemoveRange(departments);
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 
     public async Task<PaginatedResult<EmployeeDto>> GetEmployees(EmployeesFilterRequest filter, CancellationToken cancellationToken = default)
@@ -70,7 +70,7 @@ public class AppService(IAppDbContext dbContext,
         );
     }
 
-    public async Task<EmployeeDto> CreateEmployee(EmployeeToCreateRequest employee, CancellationToken cancellationToken = default)
+    public async Task<EmployeeDto> AddEmployee(EmployeeToCreateRequest employee, CancellationToken cancellationToken = default)
     {
         var department = await dbContext.Departments.Include(d => d.Employees).SingleOrDefaultAsync(d => d.Id == employee.departmentId, cancellationToken);
         if (department is null)
@@ -81,11 +81,12 @@ public class AppService(IAppDbContext dbContext,
         return empToDtoMapper.ToDto(emp)!;
     }
 
-    public async Task DeleteEmployee(int id, CancellationToken cancellationToken = default)
+    public async Task RemoveEmployees(EntitiesToRemoveRequest employeesToRemove, CancellationToken cancellationToken = default)
     {
-        var deletedEmployeesCount = await dbContext.Employees.Where(e => e.Id == id).ExecuteDeleteAsync(cancellationToken);
-        if (deletedEmployeesCount == 0)
-            throw new NotFoundException("Сотрудник не найден");
-        // ExecuteDeleteAsync выполняет удаление без необходимости сохранять изменения
+        var employees = await dbContext.Employees.Where(e => employeesToRemove.ids.Contains(e.Id)).AsNoTracking().ToListAsync(cancellationToken);
+        if (employees.Count != employeesToRemove.ids.Distinct().Count())
+            throw new NotFoundException("Некоторые сотрудники не найдены");
+        dbContext.Employees.RemoveRange(employees);
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 }

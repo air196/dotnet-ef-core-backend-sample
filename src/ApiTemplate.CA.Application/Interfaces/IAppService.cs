@@ -6,10 +6,10 @@ namespace ApiTemplate.CA.Application.Interfaces;
 public interface IAppService
 {
     Task<PaginatedResult<DepartmentDto>> GetDepartments(DepartmentsFilterRequest filter, CancellationToken cancellationToken = default);
-    Task<DepartmentDto> CreateDepartment(DepartmentToCreateRequest department, CancellationToken cancellationToken = default);
-    Task DeleteDepartment(int id, CancellationToken cancellationToken = default);
+    Task<DepartmentDto> AddDepartment(DepartmentToCreateRequest department, CancellationToken cancellationToken = default);
+    Task RemoveDepartments(EntitiesToRemoveRequest departmentsToRemove, CancellationToken cancellationToken = default);
 
     Task<PaginatedResult<EmployeeDto>> GetEmployees(EmployeesFilterRequest filter, CancellationToken cancellationToken = default);
-    Task<EmployeeDto> CreateEmployee(EmployeeToCreateRequest employee, CancellationToken cancellationToken = default);
-    Task DeleteEmployee(int id, CancellationToken cancellationToken = default);
+    Task<EmployeeDto> AddEmployee(EmployeeToCreateRequest employee, CancellationToken cancellationToken = default);
+    Task RemoveEmployees(EntitiesToRemoveRequest employeesToRemove, CancellationToken cancellationToken = default);
 }

@@ -15,16 +15,16 @@ public class EmployeesController(IAppService service) : ControllerBase
         return Ok(await service.GetDepartments(filter, cancellationToken));
     }
 
-    [HttpPost("create_department")]
-    public async Task<ActionResult<DepartmentDto>> CreateDepartment(DepartmentToCreateRequest department, CancellationToken cancellationToken)
+    [HttpPost("add_department")]
+    public async Task<ActionResult<DepartmentDto>> AddDepartment(DepartmentToCreateRequest department, CancellationToken cancellationToken)
     {
-        return Ok(await service.CreateDepartment(department, cancellationToken));
+        return Ok(await service.AddDepartment(department, cancellationToken));
     }
 
-    [HttpGet("delete_department")]
-    public async Task<ActionResult> DeleteDepartment(int id, CancellationToken cancellationToken)
+    [HttpPost("remove_departments")]
+    public async Task<ActionResult> RemoveDepartments(EntitiesToRemoveRequest departmentsToRemove, CancellationToken cancellationToken)
     {
-        await service.DeleteDepartment(id, cancellationToken);
+        await service.RemoveDepartments(departmentsToRemove, cancellationToken);
         return NoContent();
     }
 
@@ -34,16 +34,16 @@ public class EmployeesController(IAppService service) : ControllerBase
         return Ok(await service.GetEmployees(filter, cancellationToken));
     }
 
-    [HttpPost("create_employee")]
-    public async Task<ActionResult<EmployeeDto>> CreateEmployee(EmployeeToCreateRequest employee, CancellationToken cancellationToken)
+    [HttpPost("add_employee")]
+    public async Task<ActionResult<EmployeeDto>> AddEmployee(EmployeeToCreateRequest employee, CancellationToken cancellationToken)
     {
-        return Ok(await service.CreateEmployee(employee, cancellationToken));
+        return Ok(await service.AddEmployee(employee, cancellationToken));
     }
 
-    [HttpGet("delete_employee")]
-    public async Task<ActionResult> DeleteEmployee(int id, CancellationToken cancellationToken)
+    [HttpPost("remove_employees")]
+    public async Task<ActionResult> RemoveEmployees(EntitiesToRemoveRequest employeesToRemove, CancellationToken cancellationToken)
     {
-        await service.DeleteEmployee(id, cancellationToken);
+        await service.RemoveEmployees(employeesToRemove, cancellationToken);
         return NoContent();
     }
 }
