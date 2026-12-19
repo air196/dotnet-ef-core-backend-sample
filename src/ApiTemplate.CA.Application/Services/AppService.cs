@@ -19,7 +19,7 @@ public class AppService(IAppDbContext dbContext,
     {
         var query = dbContext.Departments
             .Include(d => d.Employees)
-            .Where(d => string.IsNullOrEmpty(filter.name) || d.Name.ToLower().Trim().Contains(filter.name.ToLower().Trim()))
+            .Where(d => string.IsNullOrEmpty(filter.searchByName) || d.Name.ToLower().Trim().Contains(filter.searchByName.ToLower().Trim()))
             .OrderBy(d => d.Name)
             .AsNoTracking();
         var totalCount = await query.CountAsync(cancellationToken);

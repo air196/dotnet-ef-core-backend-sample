@@ -11,7 +11,7 @@ public record DepartmentDto(
 );
 
 public record DepartmentsFilterRequest(
-    string? name = null,
+    string? searchByName = null,
     PaginationParams? pagination = null
 );
 
